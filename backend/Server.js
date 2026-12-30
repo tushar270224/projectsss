@@ -7,16 +7,16 @@ const path = require("path")
 // frontend project, so matching one exact URL breaks on the next deploy.
 // This matches the whole family: the stable production domain and every
 // preview build, plus localhost for local dev.
-const allowedOriginPattern = /^https:\/\/projectsss(-[a-z0-9]+)?(-tushar-27f5)?\.vercel\.app$/i
+
 app.use(cors({
     origin: (origin, callback) => {
-        if (!origin || allowedOriginPattern.test(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin)) {
+        if (!origin || origin === process.env.FRONTEND_URL || /^http:\/\/localhost(:\d+)?$/.test(origin)) {
             callback(null, true)
         } else {
             callback(new Error("Not allowed by CORS"))
         }
     },
-    credentials:true
+    credentials: true
 }))
 app.use(express.json())
 const router=require("./routes/userrouter")
