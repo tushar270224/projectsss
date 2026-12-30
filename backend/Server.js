@@ -7,7 +7,9 @@ const path = require("path")
 // frontend project, so matching one exact URL breaks on the next deploy.
 // This matches the whole family: the stable production domain and every
 // preview build, plus localhost for local dev.
+const dns = require("node:dns");
 
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 app.use(cors({
     origin: (origin, callback) => {
         if (!origin || origin === process.env.FRONTEND_URL || /^http:\/\/localhost(:\d+)?$/.test(origin)) {
